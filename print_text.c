@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   printf_text.c                                      :+:      :+:    :+:   */
+/*   print_text.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: leomiran <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,21 +12,23 @@
 
 #include "ft_printf.h"
 
-int	ft_putchar(char c)
+void	ft_putchar(char c, int *counter, int *flag)
 {
-	return (write(1, &c, 1));
+	if (write(1, &c, 1) < 0)
+		*flag = ERROR;
+	*counter += 1;
 }
 
-int	ft_putstring(char *string)
+void	ft_putstring(char *string, int *counter, int *flag)
 {
 	int	i;
 
 	i = 0;
-	while (string[i])
+	if (!string)
 	{
-		if (ft_putchar(string[i]) < 0)
-			return(-1)
-		i++;
+		ft_putstring("(null)", counter, flag);
+		return ;
 	}
-	return (i);
+	while (string[i] && *flag != ERROR)
+		ft_putchar(string[i++], counter, flag);
 }

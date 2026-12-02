@@ -6,7 +6,7 @@
 /*   By: leomiran <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:49:23 by leomiran          #+#    #+#             */
-/*   Updated: 2026/12/01 16:56:20 by leomiran         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:49:33 by leomiran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,22 +16,25 @@ int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
 	int	counter;
+	int	flag;
 	int	i;
 
 	counter = 0;
+	flag = 1;
 	i = 0;
 	va_start(ap, format);
 	while (format[i])
 	{
+		if (!flag == ERROR)
+			return (ERROR);
 		if (format[i] == '%' && format[i + 1])
 		{
-
-			counter++;
+			
 			i++;
 		}
 		else
-			write(1, &format[i], 1);
+			ft_putchar(format[i], &counter, &flag);
 		i++;
 	}
-	return (i);
+	return (counter);
 }
