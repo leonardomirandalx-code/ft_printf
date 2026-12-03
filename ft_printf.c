@@ -26,15 +26,19 @@ int	ft_printf(const char *format, ...)
 	while (format[i])
 	{
 		if (!flag == ERROR)
+		{
+			va_end(ap);
 			return (ERROR);
+		}
 		if (format[i] == '%' && format[i + 1])
 		{
-			
+
 			i++;
 		}
 		else
 			ft_putchar(format[i], &counter, &flag);
 		i++;
 	}
+	va_end(ap);
 	return (counter);
 }

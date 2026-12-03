@@ -32,3 +32,29 @@ void	ft_putstring(char *string, int *counter, int *flag)
 	while (string[i] && *flag != ERROR)
 		ft_putchar(string[i++], counter, flag);
 }
+
+void	ft_putnbr(long n, int *counter, int *flag)
+{
+	if (n < 0)
+	{
+		ft_putchar('-', counter, flag);
+		n *= -1;
+	}
+	if (n > 9)
+		ft_putnbr(n / 10, counter, flag);
+	if (*flag != ERROR)
+		ft_putchar(n % 10 + '0', counter, flag);
+}
+
+void	ft_puthex(unsigned long n, int *counter, int *flag, char x_case)
+{
+	if (n > 15)
+	    ft_puthex(n / 16, counter, flag, x_case);
+	if (*flag != ERROR)
+    {
+        if (x_case == 'x')
+		    ft_putchar(HEX_LOWER[n % 16], counter, flag);
+        else
+            ft_putchar(HEX_UPPER[n % 16], counter, flag);
+    }
+}
