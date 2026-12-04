@@ -68,5 +68,5 @@ int	ft_printf(const char *format, ...)
 
 int	main(void)
 {
-	ft_printf("%d, 42");
+	ft_printf("%x\n", 42);
 }
