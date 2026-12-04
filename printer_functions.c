@@ -37,7 +37,8 @@ void	ft_putnbr(long n, t_status *status)
 {
 	if (n < 0)
 	{
-		ft_putchar('-', status);
+		if (status->flag != ERROR)
+			ft_putchar('-', status);
 		n *= -1;
 	}
 	if (n > 9)

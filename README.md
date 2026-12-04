@@ -18,17 +18,32 @@ We should replicate the exact same behavior as the original function and be able
 - `%x` or `%X`: for hexadecimals in lower or upper case
 - `%%`: for the percent sign
 
-Also something that is important to be treated is the -1 returned by the original function in case of a printing error, and some special cases like a NULL string, printed as `(null)`.
+Also something that is important to be treated is the -1 returned by the original function in case of a printing error, and some special cases like a NULL string, printed as `(null)`, and a NULL pointer, printed as `(nil)`.
 
 ### Algorithm
 
-`ft_printf` reads the format string character by character. Normal characters are printed directly. When a `%` is found, the next character decides which helper function is called, and the argument is taken from the variadic list with `va_arg`.
+`ft_printf` reads the format string character by character. Normal characters are printed directly. When a `%` is found, the next character is sent to `ft_select`, which decides which helper function is called and takes the argument from the variadic list with `va_arg`.
 
-The number of printed characters (`counter`) and an error flag live inside `ft_printf` and are passed by pointer to every helper. This way each `write` updates the same counter, and if one `write` fails, the flag is set and `ft_printf` returns -1.
+The `va_list` is passed to `ft_select` by pointer, so every `va_arg` moves forward the same list that lives in `ft_printf`, and the next conversion gets the next argument.
 
-Numbers are printed with recursion: the function calls itself with `n / base` until only one digit is left, and then prints each digit with `n % base` on the way back. Hexadecimal uses a string of digits (`"0123456789abcdef"` or the upper case version) as a lookup table. `%x`, `%X` and `%u` use `unsigned int`, and `%p` uses an `unsigned long`, so negative values never need to be handled there.
+Numbers are printed with recursion: the function calls itself with `n / base` until only one digit is left, and then prints each digit with `n % base` on the way back. `%d`, `%i` and `%u` use base 10, and `ft_putnbr` receives a `long`, so `INT_MIN` can be turned positive without overflow and every `unsigned int` fits. `%x`, `%X` and `%p` use base 16, with a string of digits (`"0123456789abcdef"` or the upper case version) as a lookup table: the digit is just `string[n % 16]`. `%p` uses an `unsigned long`, because an address has 64 bits.
 
-No extra data structure was needed: only the variadic list and strings.
+### Data structure
+
+The state of one call is kept in a small struct:
+
+    typedef struct s_status
+    {
+        int counter;
+        int flag;
+    }   t_status;
+
+- `counter`: number of characters printed, which is the return value.
+- `flag`: set to `ERROR` (-1) when a `write` fails.
+
+The struct lives inside `ft_printf` and every helper receives a pointer to it. This way all the functions update the same counter, and they don't need to return how many characters they printed. Grouping both values in one struct also keeps the number of parameters small. After each step `ft_printf` checks the flag, and if a `write` failed it stops and returns -1, like the original. The helpers also stop writing once the flag is set.
+
+Adding a new conversion only needs a new `else if` in `ft_select`.
 
 ## Instructions
 
@@ -50,4 +65,4 @@ Use it in your code:
 - `man 3 stdarg`
 - 42 ft_printf subject
 
-**AI usage:** Claude (Anthropic) was used as a tutor: to explain concepts (pointers to share the counter, `unsigned int` reinterpretation of negative values, evaluation order of function arguments), to point to bugs in my code without giving the solution, and to help review this README. All the code was written by me.
+**AI usage:** Claude (Anthropic) was used as a tutor: to explain concepts (pointers to share the counter, `unsigned int` reinterpretation of negative values, evaluation order of function arguments), to point to bugs in my code without giving the solution, and to test the final version against the original printf. It also wrote a first draft of this README, which I reviewed and adapted. All the code was written by me.
