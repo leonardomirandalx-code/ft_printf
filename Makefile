@@ -16,7 +16,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
 
-%.o: %.c
+%.o: %.c ft_printf.h
 	$(CC) -c $(CFLAGS) $< -o $@
 
 clean:

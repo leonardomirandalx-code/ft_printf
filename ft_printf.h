@@ -31,7 +31,7 @@ int		ft_printf(const char *format, ...);
 void	ft_select(char c, va_list *ap, t_status *status);
 
 void	ft_putchar(char c, t_status *status);
-void	ft_putstr(char *str, t_status *status);
+void	ft_putstr(char *string, t_status *status);
 void	ft_putnbr(long n, t_status *status);
 void	ft_puthex(unsigned long n, t_status *status, char x_case);
 void	ft_putaddress(void *address, t_status *status);
