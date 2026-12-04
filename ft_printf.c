@@ -14,12 +14,12 @@
 
 void	ft_select(char c, va_list *ap, t_status *status)
 {
-    if (c == 'c')
+	if (c == 'c')
 		ft_putchar(va_arg(*ap, int), status);
 	else if (c == 's')
 		ft_putstr(va_arg(*ap, char *), status);
 	else if (c == 'p')
-		ft_putaddress(va_arg(*ap, void*), status);
+		ft_putaddress(va_arg(*ap, void *), status);
 	else if (c == 'd' || c == 'i')
 		ft_putnbr(va_arg(*ap, int), status);
 	else if (c == 'u')
@@ -37,9 +37,9 @@ void	ft_select(char c, va_list *ap, t_status *status)
 
 int	ft_printf(const char *format, ...)
 {
-	va_list	ap;
+	va_list		ap;
 	t_status	status;
-	int	i;
+	int			i;
 
 	status = (t_status){0};
 	i = 0;
@@ -62,9 +62,4 @@ int	ft_printf(const char *format, ...)
 	}
 	va_end(ap);
 	return (status.counter);
-}
-
-int	main(void)
-{
-	ft_printf("%d\n", ft_printf("%c", 'a'));
 }

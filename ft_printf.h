@@ -10,8 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	FT_PRINTF_H
-
+#ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
 # include <stdarg.h>
@@ -22,13 +21,13 @@
 # define HEX_LOWER "0123456789abcdef"
 # define HEX_UPPER "0123456789ABCDEF"
 
-typedef struct	s_status
+typedef struct s_status
 {
 	int	counter;
 	int	flag;
 }	t_status;
 
-int	ft_printf(const char *format, ...);
+int		ft_printf(const char *format, ...);
 void	ft_select(char c, va_list *ap, t_status *status);
 
 void	ft_putchar(char c, t_status *status);

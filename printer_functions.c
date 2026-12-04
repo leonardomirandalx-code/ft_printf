@@ -49,14 +49,14 @@ void	ft_putnbr(long n, t_status *status)
 void	ft_puthex(unsigned long n, t_status *status, char x_case)
 {
 	if (n > 15)
-	    ft_puthex(n / 16, status, x_case);
+		ft_puthex(n / 16, status, x_case);
 	if (status->flag != ERROR)
-    {
-        if (x_case == 'x')
-		    ft_putchar(HEX_LOWER[n % 16], status);
-        else
-            ft_putchar(HEX_UPPER[n % 16], status);
-    }
+	{
+		if (x_case == 'x')
+			ft_putchar(HEX_LOWER[n % 16], status);
+		else
+			ft_putchar(HEX_UPPER[n % 16], status);
+	}
 }
 
 void	ft_putaddress(void *address, t_status *status)
