@@ -12,61 +12,59 @@
 
 #include "ft_printf.h"
 
-void	ft_select(char c, va_list *ap, int *counter, int *flag)
+void	ft_select(char c, va_list *ap, t_status *status)
 {
     if (c == 'c')
-		ft_putchar(va_arg(*ap, int), counter, flag);
+		ft_putchar(va_arg(*ap, int), status);
 	else if (c == 's')
-		ft_putstr(va_arg(*ap, char *), counter, flag);
+		ft_putstr(va_arg(*ap, char *), status);
 	else if (c == 'p')
-		ft_putaddress(va_arg(*ap, void*), counter, flag);
+		ft_putaddress(va_arg(*ap, void*), status);
 	else if (c == 'd' || c == 'i')
-		ft_putnbr(va_arg(*ap, int), counter, flag);
+		ft_putnbr(va_arg(*ap, int), status);
 	else if (c == 'u')
-		ft_putnbr(va_arg(*ap, unsigned int), counter, flag);
+		ft_putnbr(va_arg(*ap, unsigned int), status);
 	else if (c == 'x' || c == 'X')
-		ft_puthex(va_arg(*ap, unsigned int), counter, flag, c);
+		ft_puthex(va_arg(*ap, unsigned int), status, c);
 	else if (c == '%')
-		ft_putchar('%', counter, flag);
+		ft_putchar('%', status);
 	else
 	{
-		ft_putchar('%', counter, flag);
-		ft_putchar(c, counter, flag);
+		ft_putchar('%', status);
+		ft_putchar(c, status);
 	}
 }
 
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
-	int	counter;
-	int	flag;
+	t_status	status;
 	int	i;
 
-	counter = 0;
-	flag = 1;
+	status = (t_status){0};
 	i = 0;
 	va_start(ap, format);
 	while (format[i])
 	{
 		if (format[i] == '%' && format[i + 1])
 		{
-			ft_select(format[i + 1], &ap, &counter, &flag);
+			ft_select(format[i + 1], &status);
 			i++;
 		}
 		else
-			ft_putchar(format[i], &counter, &flag);
+			ft_putchar(format[i], &status);
 		i++;
-		if (flag == ERROR)
+		if (status->flag == ERROR)
 		{
 			va_end(ap);
 			return (ERROR);
 		}
 	}
 	va_end(ap);
-	return (counter);
+	return (status->counter);
 }
 
 int	main(void)
 {
-	ft_printf("%x\n", 42);
+	ft_printf("%d\n", ft_printf("%c", 'a'));
 }

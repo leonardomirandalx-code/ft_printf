@@ -12,60 +12,60 @@
 
 #include "ft_printf.h"
 
-void	ft_putchar(char c, int *counter, int *flag)
+void	ft_putchar(char c, t_status *status)
 {
 	if (write(1, &c, 1) < 0)
-		*flag = ERROR;
-	*counter += 1;
+		status->flag = ERROR;
+	status->counter++;
 }
 
-void	ft_putstr(char *string, int *counter, int *flag)
+void	ft_putstr(char *string, t_status *status)
 {
 	int	i;
 
 	i = 0;
 	if (!string)
 	{
-		ft_putstr("(null)", counter, flag);
+		ft_putstr("(null)", status);
 		return ;
 	}
-	while (string[i] && *flag != ERROR)
-		ft_putchar(string[i++], counter, flag);
+	while (string[i] && status->flag != ERROR)
+		ft_putchar(string[i++], status);
 }
 
-void	ft_putnbr(long n, int *counter, int *flag)
+void	ft_putnbr(long n, t_status *status)
 {
 	if (n < 0)
 	{
-		ft_putchar('-', counter, flag);
+		ft_putchar('-', status);
 		n *= -1;
 	}
 	if (n > 9)
-		ft_putnbr(n / 10, counter, flag);
-	if (*flag != ERROR)
-		ft_putchar(n % 10 + '0', counter, flag);
+		ft_putnbr(n / 10, status);
+	if (status->flag != ERROR)
+		ft_putchar(n % 10 + '0', status);
 }
 
-void	ft_puthex(unsigned long n, int *counter, int *flag, char x_case)
+void	ft_puthex(unsigned long n, t_status *status, char x_case)
 {
 	if (n > 15)
-	    ft_puthex(n / 16, counter, flag, x_case);
-	if (*flag != ERROR)
+	    ft_puthex(n / 16, status, x_case);
+	if (status->flag != ERROR)
     {
         if (x_case == 'x')
-		    ft_putchar(HEX_LOWER[n % 16], counter, flag);
+		    ft_putchar(HEX_LOWER[n % 16], status);
         else
-            ft_putchar(HEX_UPPER[n % 16], counter, flag);
+            ft_putchar(HEX_UPPER[n % 16], status);
     }
 }
 
-void	ft_putaddress(void *address, int *counter, int *flag)
+void	ft_putaddress(void *address, t_status *status)
 {
 	if (!address)
-		ft_putstr("(nil)", counter, flag);
+		ft_putstr("(nil)", status);
 	else
 	{
-		ft_putstr("0x", counter, flag);
-		ft_puthex((unsigned long)address, counter, flag, 'x');
+		ft_putstr("0x", status);
+		ft_puthex((unsigned long)address, status, 'x');
 	}
 }
