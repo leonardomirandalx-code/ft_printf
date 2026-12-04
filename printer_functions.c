@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_text.c                                       :+:      :+:    :+:   */
+/*   printer_functions.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: leomiran <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:57:12 by leomiran          #+#    #+#             */
-/*   Updated: 2026/12/01 17:14:36 by leomiran         ###   ########.fr       */
+/*   Updated: 2026/12/04 00:44:26 by leomiran         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,14 +19,14 @@ void	ft_putchar(char c, int *counter, int *flag)
 	*counter += 1;
 }
 
-void	ft_putstring(char *string, int *counter, int *flag)
+void	ft_putstr(char *string, int *counter, int *flag)
 {
 	int	i;
 
 	i = 0;
 	if (!string)
 	{
-		ft_putstring("(null)", counter, flag);
+		ft_putstr("(null)", counter, flag);
 		return ;
 	}
 	while (string[i] && *flag != ERROR)
@@ -57,4 +57,15 @@ void	ft_puthex(unsigned long n, int *counter, int *flag, char x_case)
         else
             ft_putchar(HEX_UPPER[n % 16], counter, flag);
     }
+}
+
+void	ft_putaddress(void *address, int *counter, int *flag)
+{
+	if (!address)
+		ft_putstr("(nil)", counter, flag);
+	else
+	{
+		ft_putstr("0x", counter, flag);
+		ft_puthex((unsigned long)address, counter, flag, 'x');
+	}
 }
