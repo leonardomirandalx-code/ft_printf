@@ -12,8 +12,8 @@
 
 typedef struct	s_status
 {
-	int	*counter;
-	int	*flag;
+	int	counter;
+	int	flag;
 }	t_status;
 
 int	ft_printf(const char *format, ...);

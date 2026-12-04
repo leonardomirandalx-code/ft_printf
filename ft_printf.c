@@ -48,20 +48,20 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%' && format[i + 1])
 		{
-			ft_select(format[i + 1], &status);
+			ft_select(format[i + 1], &ap, &status);
 			i++;
 		}
 		else
 			ft_putchar(format[i], &status);
 		i++;
-		if (status->flag == ERROR)
+		if (status.flag == ERROR)
 		{
 			va_end(ap);
 			return (ERROR);
 		}
 	}
 	va_end(ap);
-	return (status->counter);
+	return (status.counter);
 }
 
 int	main(void)
